@@ -1,5 +1,37 @@
 import csv
 
+from fractions import Fraction
+
+# Distribute tips using whole pennies
+def distribute_tips(team, budget):
+
+    weights = [Fraction(str(e["weighted_points"])) for e in team]
+    total = sum(weights)
+
+    if total <= 0:
+        raise ValueError("Department needs positive weighted points")
+
+    # Calculate each employee's share
+    shares = [budget * w / total for w in weights]
+    pennies = [int(s) for s in shares]
+
+    # Calculate remaining pennies
+    remaining = budget - sum(pennies)
+
+    # Distribute remaining pennies fairly
+    order = sorted(range(len(team)),
+                   key=lambda i: shares[i] - pennies[i],
+                   reverse=True)
+
+    for i in order[:remaining]:
+        pennies[i] += 1
+
+    # Save individual tips in pounds
+    for employee, amount in zip(team, pennies):
+        employee["individual_tips"] = f"{amount / 100:.2f}"
+
+    return sum(pennies)
+
 # Validate monthly tips entered by the user
 def get_monthly_tips():
     while True:
@@ -63,27 +95,36 @@ print(f"Kitchen point value: £{kitchen_point_value:.4f}")
 print(f"Front of House point value: £{foh_point_value:.4f}")
 
 # Calculate individual employee tips
+# Convert monthly tips into pennies
+total_pennies = round(total_tips * 100)
+
+# Divide tips between departments
+kitchen_budget = (total_pennies * 40 + 50) // 100
+foh_budget = total_pennies - kitchen_budget
+
+# Group employees by department
+kitchen_team = [e for e in employees
+                if e["department"] == "Kitchen"]
+
+foh_team = [e for e in employees
+            if e["department"] == "Front of House"]
+
+# Distribute individual tips
+kitchen_paid = distribute_tips(kitchen_team, kitchen_budget)
+foh_paid = distribute_tips(foh_team, foh_budget)
+
+# Display individual results
 print("\nIndividual Employee Tips")
 
 for employee in employees:
+    print(f"{employee['name']}: £{employee['individual_tips']}")
 
-    if employee["department"] == "Kitchen":
-        individual_tips = employee["weighted_points"] * kitchen_point_value
+# Check final totals
+print(f"\nKitchen total: £{kitchen_paid / 100:.2f}")
+print(f"Front of House total: £{foh_paid / 100:.2f}")
+print(f"Total distributed: £{(kitchen_paid + foh_paid) / 100:.2f}")
 
-    elif employee["department"] == "Front of House":
-        individual_tips = employee["weighted_points"] * foh_point_value
-
-    else:
-        continue
-
-    employee["individual_tips"] = round(individual_tips, 2)
-
-    print(f"{employee['name']}: £{individual_tips:.2f}")
-
-# Export employee results to a CSV file
-with open("results.csv", "w", newline="", encoding="utf-8") as file:
-
-    fields = [
+fields = [
         "employee_id",
         "name",
         "department",
@@ -93,6 +134,7 @@ with open("results.csv", "w", newline="", encoding="utf-8") as file:
         "weighted_points",
         "individual_tips"
     ]
+with open("results.csv", "w", newline="", encoding="utf-8") as file:
 
     writer = csv.DictWriter(file, fieldnames=fields)
 
