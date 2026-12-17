@@ -1,5 +1,19 @@
 import csv
 
+# Validate monthly tips entered by the user
+def get_monthly_tips():
+    while True:
+        try:
+            total_tips = float(input("Enter total monthly tips (£): "))
+
+            if total_tips < 0:
+                print("Error: Tips cannot be negative.")
+            else:
+                return total_tips
+
+        except ValueError:
+            print("Error: Please enter a valid number.")
+
 # Initialise department totals
 kitchen_points = 0
 foh_points = 0
@@ -30,7 +44,7 @@ print("Kitchen total points:", kitchen_points)
 print("Front of House total points:", foh_points)
 
 # Enter total monthly tips
-total_tips = float(input("Enter total monthly tips (£): "))
+total_tips = get_monthly_tips()
 
 # Calculate tips for each department
 kitchen_tips = total_tips * 0.40
