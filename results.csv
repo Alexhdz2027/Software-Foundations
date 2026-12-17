@@ -1,0 +1,12 @@
+employee_id,name,department,position,points,hours_worked,weighted_points,individual_tips
+1,James,Front of House,Manager,10,200,2000.0,1041.97
+2,Alexander,Front of House,Assistant Manager,9,195,1755.0,914.33
+3,Daniel,Front of House,Waiter,8,180,1440.0,750.22
+4,Marco,Front of House,Waiter,7,165,1155.0,601.74
+5,Oliver,Front of House,Runner,4,140,560.0,291.75
+6,Antonio,Kitchen,Head Chef,10,210,2100.0,575.01
+7,Francesco,Kitchen,Second Chef,9,200,1800.0,492.87
+8,Luca,Kitchen,Pasta Chef,8,185,1480.0,405.25
+9,Matteo,Kitchen,Pizza Chef,8,190,1520.0,416.2
+10,Sofia,Kitchen,Salad Chef,7,175,1225.0,335.42
+11,Carlos,Kitchen,Kitchen Porter,4,160,640.0,175.24
