@@ -1,5 +1,5 @@
 import csv
-
+import sys
 from fractions import Fraction
 
 # Distribute tips using whole pennies
@@ -46,12 +46,18 @@ def get_monthly_tips():
         except ValueError:
             print("Error: Please enter a valid number.")
 
+# Get input file from the command line
+if len(sys.argv) > 1:
+    input_file = sys.argv[1]
+else:
+    input_file = "employees.csv"
+
 # Initialise department totals
 kitchen_points = 0
 foh_points = 0
 
 # Read employee data from the CSV file
-with open("employees.csv", "r", encoding="utf-8", newline="") as file:
+with open(input_file, "r", encoding="utf-8", newline="") as file:
     employees = list(csv.DictReader(file))
 
     for employee in employees:
